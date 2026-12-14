@@ -55,8 +55,12 @@ VOWELS: dict[str, Vowel] = {
     # Non-harmonic / Russian-orthography vowels. 'э' is native but restricted to
     # word-initial position and patterns with 'е'.
     "э": Vowel("э", "e", FRONT, False, LOW, native=True),
-    "я": Vowel("я", "jɑ", BACK, False, LOW, native=False),
-    "ю": Vowel("ю", "ju", BACK, True, HIGH, native=False),
+    # я and ю are iotated spellings of native /jɑ/ /ju/ sequences (аял, аяк,
+    # кыя, аюу, коюу, боюнча) and are NOT loanword evidence on their own.
+    # ё is: the /jo/ sequence is written "йо" in native orthography (йод is
+    # itself borrowed), so ё only arrives with Russian spelling (отчёт, ёлка).
+    "я": Vowel("я", "jɑ", BACK, False, LOW, native=True),
+    "ю": Vowel("ю", "ju", BACK, True, HIGH, native=True),
     "ё": Vowel("ё", "jo", BACK, True, LOW, native=False),
 }
 
