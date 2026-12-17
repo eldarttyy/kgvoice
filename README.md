@@ -4,7 +4,7 @@
 
 A Kyrgyz speech-data toolkit: phonology, grapheme-to-phoneme, prosody, and audio QC — built so that every linguistic claim it makes is re-derivable from a corpus rather than asserted.
 
-**Status:** phonology, audio-benchmark, and localisation-audit layers implemented and tested (129 tests); the annotation UI is a documented skeleton. See [Module status](#module-status).
+**Status:** phonology, audio-benchmark, and localisation-audit layers implemented, with 140 tests across harmony, loanword scoring, the `bench` modules, and the localisation audit; the annotation UI is a documented skeleton. See [Module status](#module-status).
 
 This toolkit is general-purpose and not tied to any one employer. It also
 backs a specific portfolio application built on top of it:
@@ -163,7 +163,7 @@ kgvoice bench rejected --split train
 | `kgvoice.localize` | **working** | Placeholder integrity, suffix/placeholder collision, сен/сиз register audit — composed in `localize.audit` |
 | `kgvoice.studio` | **skeleton** | Streamlit annotation UI |
 
-`tests/` covers harmony (20 tests), WER (21 tests), and `localize.audit` (12 tests). The other implemented modules are exercised through the CLI but do not yet have their own test files. Entity preservation (does a named entity survive translation intact?) is the one localisation failure class *not* checked — it needs gold entity spans tied to the source text, which a free-form UI-string catalogue doesn't carry; see the caveat in `kgvoice/localize/audit.py`.
+`tests/` has 140 tests: harmony (20), loanword scoring (11), WER (21), sentence selection (20), manifests (15), audio QC (19), prosody (22), and `localize.audit` (12). `corpus`, `phon.alphabet`, `phon.syllable`, `phon.lexicon`, `phon.stress`, `phon.g2p` and `phon.profile` are exercised through the CLI but do not yet have their own test files. Entity preservation (does a named entity survive translation intact?) is the one localisation failure class *not* checked — it needs gold entity spans tied to the source text, which a free-form UI-string catalogue doesn't carry; see the caveat in `kgvoice/localize/audit.py`.
 
 ## CLI
 
@@ -236,7 +236,6 @@ kgvoice/
   bench/      select, manifest, audio, prosody, wer
   studio/     skeleton
   cli.py
-tests/        harmony test suite
-docs/         (empty)
+tests/        pytest suite, one file per tested module (140 tests)
 audio/        recordings — gitignored, see audio/README.md
 ```
